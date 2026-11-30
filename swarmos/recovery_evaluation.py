@@ -108,7 +108,7 @@ def evaluate_recovery(output):
             'repeated_operations': len(prefix),
             'recovery_steps': ['recover interrupted run', 'execute fresh demo'],
         }
-    (root / 'report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    (root / 'report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     return root
 
 
