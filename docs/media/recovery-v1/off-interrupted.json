@@ -1,0 +1,11 @@
+{
+  "completed": false,
+  "diff": "",
+  "message": "operator marked interrupted run failed; partial execution unknown",
+  "patches_attempted": 0,
+  "run_id": "07d9bdb9-61a0-4378-81ad-82a69361a6e9",
+  "schema_version": 1,
+  "steps": [],
+  "termination": "operation_failed",
+  "traces": []
+}
