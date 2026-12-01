@@ -1,0 +1,101 @@
+{
+  "protocol_version": 1,
+  "python": "3.13.7",
+  "platform": "Windows",
+  "arms": {
+    "off": {
+      "warmup_id_excluded": "a95f680a-b816-40f2-97bc-37935387d027",
+      "exports": {
+        "clean": {
+          "file": "off-clean.json",
+          "sha256": "c7a3f726766a394433bfcf5211cc3d46e87dc5be48cf21db70583c486000c91e",
+          "run_id": "71f253cc-ad60-41cc-91d0-ed397813a415"
+        },
+        "rejection": {
+          "file": "off-rejection.json",
+          "sha256": "ab7ffcde1330fce976a9ed2c7ce7aff8902e2c93890c4512638016666173373d",
+          "run_id": "c1e32ddd-e2f4-438e-89e9-c3d750f57a79"
+        },
+        "interrupted": {
+          "file": "off-interrupted.json",
+          "sha256": "d9da7825e57d3158be81fe0b91e6a1cf59e4e8e850f37485e15007b3990a2911",
+          "run_id": "07d9bdb9-61a0-4378-81ad-82a69361a6e9"
+        },
+        "retry": {
+          "file": "off-retry.json",
+          "sha256": "bfe427fca3151493cbad95db8b4b6e152d01d4ca3e44a0bf7cbb7ffee22e3bb5",
+          "run_id": "94b7dd30-d9c7-4d94-bd4f-18c3c831e6ef"
+        }
+      },
+      "memory_hits": 0,
+      "memory_observations": 3,
+      "reviewer_interventions": 1,
+      "checkpoint_prefix_repeated_on_retry": [
+        [
+          "planner",
+          "inspect_workspace"
+        ],
+        [
+          "planner",
+          "propose_plan"
+        ],
+        [
+          "implementer",
+          "apply_patch"
+        ]
+      ],
+      "repeated_operations": 3,
+      "recovery_steps": [
+        "recover interrupted run",
+        "execute fresh demo"
+      ]
+    },
+    "on": {
+      "warmup_id_excluded": "988fc1e7-5792-4047-bc2e-b27ce96623c1",
+      "exports": {
+        "clean": {
+          "file": "on-clean.json",
+          "sha256": "6c87257fafbd0c8ab42029b832f80bc08fe91e80916a558db81e949f214577b1",
+          "run_id": "a12e472f-2b1c-4971-a14b-87aa99f0f37c"
+        },
+        "rejection": {
+          "file": "on-rejection.json",
+          "sha256": "6c29e6d30f5674661e7933e322c9ebe4180cb33bd0a277c7584a25e1d00ba830",
+          "run_id": "45d1a9e4-6303-4f09-afab-dbfb91a13d3d"
+        },
+        "interrupted": {
+          "file": "on-interrupted.json",
+          "sha256": "7caf3140d76928cde6189a6d1e4ebd5a8afbb577b4256d9f18243f9b5e77b3a2",
+          "run_id": "a6804d5f-69b9-4247-80ed-5a294142020e"
+        },
+        "retry": {
+          "file": "on-retry.json",
+          "sha256": "0cf676813bce8f4ae32ddbdf1004bfeeb5410ba8696a164c96d9e3cda1f6afc1",
+          "run_id": "b583409a-1b38-463a-b957-d3a4fb20e288"
+        }
+      },
+      "memory_hits": 3,
+      "memory_observations": 3,
+      "reviewer_interventions": 1,
+      "checkpoint_prefix_repeated_on_retry": [
+        [
+          "planner",
+          "inspect_workspace"
+        ],
+        [
+          "planner",
+          "propose_plan"
+        ],
+        [
+          "implementer",
+          "apply_patch"
+        ]
+      ],
+      "repeated_operations": 3,
+      "recovery_steps": [
+        "recover interrupted run",
+        "execute fresh demo"
+      ]
+    }
+  }
+}

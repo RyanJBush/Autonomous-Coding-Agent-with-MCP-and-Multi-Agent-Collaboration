@@ -106,6 +106,40 @@ Memory-on and memory-off use the same fixed patch and acceptance gates. Memory c
 show persistence and retrieval, but this design does not demonstrate better coding
 quality or fewer tool calls. See [measured results](docs/VALIDATION.md).
 
+### Paired rejection and restart exercise
+
+Run from the source checkout in the environment above:
+
+```powershell
+python -m swarmos evaluate-recovery --output evidence/recovery
+```
+
+The command creates a separate database per memory arm under a fresh run directory.
+Each arm runs the same fixed clean task, the same missing-diff rejection, and an
+abrupt worker exit immediately after the patch. A new process runs the existing
+operator recovery command and a fresh demo. The original interrupted row remains
+failed; its partial actions were never committed to SQLite. The benchmark records
+the completed prefix at the controlled worker checkpoint before it exits.
+
+Read the [frozen protocol](docs/media/recovery-v1/protocol.md) and the
+[paired observations](docs/media/recovery-v1/report.json). In the recorded pair,
+each arm repeated inspection, planning and patching on restart. Each reviewer
+rejected one attempted test without a verified diff. Memory supplied advisory
+context on three of three measured finalized runs in the on arm and zero of three
+in the off arm. The retry still had to pass both reviewer gates in each arm.
+
+For the offline trace walkthrough, open the [companion visualizer](https://github.com/RyanJBush/3D-Multi-Agent-Swarm-Command-Centre)
+with SwarmOS import support. Import `off-rejection.json` from the generated directory,
+or use the [recorded native export](docs/media/recovery-v1/walkthrough-rejection.json).
+Step from the implementer's successful patch to the reviewer's rejected
+`run_tests` attempt. The run message explains the missing verified Git diff.
+The transition between those roles identifies the handoff. Run IDs and timings
+change on regeneration. The paired report hashes its eight native exports. The
+walkthrough uses a separate verified rejection (SHA-256
+`4dcaeba5d260f31df9fe20cc826b88a7519381386b175cf8987b94987ade8141`) from
+the first off arm. The original paired run was interrupted by a host pause during
+the on arm. The complete report comes from a fresh run of the frozen protocol.
+
 ## Bounded integrations
 
 An external assistant can propose the five JSON operations in

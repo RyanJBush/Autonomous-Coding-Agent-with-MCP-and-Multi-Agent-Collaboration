@@ -10,7 +10,7 @@ from . import evidence
 
 def main():
     parser = argparse.ArgumentParser(description='SwarmOS bounded workflow demonstrator')
-    parser.add_argument('command', choices=['demo', 'inspect', 'list', 'export', 'verify', 'recover', 'timeline', 'evaluate', 'memory-clear', 'mcp'])
+    parser.add_argument('command', choices=['demo', 'inspect', 'list', 'export', 'verify', 'recover', 'timeline', 'evaluate', 'evaluate-recovery', 'memory-clear', 'mcp'])
     parser.add_argument('--output', default='evidence/demo')
     parser.add_argument('--database', default='.swarmos/runs.sqlite3')
     parser.add_argument('--run-id')
@@ -26,6 +26,10 @@ def main():
         if args.command == 'mcp':
             from .mcp_server import serve
             serve(args.database, args.project)
+            return 0
+        if args.command == 'evaluate-recovery':
+            from .recovery_evaluation import evaluate_recovery
+            print(evaluate_recovery(args.output))
             return 0
         if args.command == 'evaluate':
             from .evaluation import evaluate
